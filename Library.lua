@@ -372,6 +372,7 @@ local Templates = {
 
     --// Library \\--
     Window = {
+        SantaHat = true,
         Title = "No Title",
         Footer = "No Footer",
 
@@ -12100,6 +12101,22 @@ function Library:CreateWindow(WindowInfo)
             Parent = MainFrame,
         })
         Library:MakeDraggable(MainFrame, TopBar, false, true, WindowSnapConfig)
+
+        --// Santa Hat \\--
+        if WindowInfo.SantaHat then
+            New("ImageLabel", {
+                Name = "SantaHat",
+                AnchorPoint = Vector2.new(1, 1),
+                BackgroundTransparency = 1,
+                Image = "rbxassetid://15407501497",
+                ScaleType = Enum.ScaleType.Fit,
+                Position = UDim2.new(1, -680, 0, 35),
+                Size = UDim2.fromOffset(72, 72),
+                Rotation = -10,
+                ZIndex = 10,
+                Parent = MainFrame,
+            })
+        end
 
         --// Title \\--
         TitleHolder = New("Frame", {
