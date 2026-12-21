@@ -12110,7 +12110,7 @@ function Library:CreateWindow(WindowInfo)
                 BackgroundTransparency = 1,
                 Image = "rbxassetid://15407501497",
                 ScaleType = Enum.ScaleType.Fit,
-                Position = UDim2.new(1, -680, 0, 35),
+                Position = UDim2.new(0, 40, 0, 35), -- anchored to the left edge so it stays in the corner on resize
                 Size = UDim2.fromOffset(72, 72),
                 Rotation = -10,
                 ZIndex = 10,
