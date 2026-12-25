@@ -373,6 +373,7 @@ local Templates = {
     --// Library \\--
     Window = {
         SantaHat = true,
+        Snowfall = true,
         Title = "No Title",
         Footer = "No Footer",
 
@@ -12116,6 +12117,60 @@ function Library:CreateWindow(WindowInfo)
                 ZIndex = 10,
                 Parent = MainFrame,
             })
+        end
+
+        --// Snowfall \\--
+        if WindowInfo.Snowfall then
+            local Snow = New("Frame", {
+                Name = "Snowfall",
+                BackgroundTransparency = 1,
+                ClipsDescendants = true,
+                Position = UDim2.fromOffset(2, 2),
+                Size = UDim2.new(1, -4, 1, -4),
+                ZIndex = 9, -- above the content, below the santa hat; a Frame doesn't block clicks
+                Parent = MainFrame,
+            })
+
+            local Random = Random.new()
+            local Flakes = {}
+
+            for Index = 1, 35 do
+                local Size = Random:NextInteger(2, 4)
+                local Flake = {
+                    X = Random:NextNumber(),
+                    Y = Random:NextNumber(),
+                    Speed = Random:NextNumber(0.03, 0.08), -- window heights per second
+                    Sway = Random:NextNumber(0.005, 0.02),
+                    Phase = Random:NextNumber(0, math.pi * 2),
+                    Gui = New("Frame", {
+                        BackgroundColor3 = "FontColor",
+                        BackgroundTransparency = Random:NextNumber(0.55, 0.8),
+                        Size = UDim2.fromOffset(Size, Size),
+                        Parent = Snow,
+                    }),
+                }
+                New("UICorner", { CornerRadius = UDim.new(1, 0), Parent = Flake.Gui })
+                Flake.Gui.Position = UDim2.fromScale(Flake.X, Flake.Y)
+                Flakes[Index] = Flake
+            end
+
+            Library:GiveSignal(RunService.RenderStepped:Connect(function(Delta: number)
+                if not MainFrame.Visible then
+                    return
+                end
+
+                for _, Flake in Flakes do
+                    Flake.Y += Flake.Speed * Delta
+                    Flake.Phase += Delta
+
+                    if Flake.Y > 1 then
+                        Flake.Y = -0.02
+                        Flake.X = Random:NextNumber()
+                    end
+
+                    Flake.Gui.Position = UDim2.fromScale(Flake.X + math.sin(Flake.Phase) * Flake.Sway, Flake.Y)
+                end
+            end))
         end
 
         --// Title \\--
